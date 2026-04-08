@@ -46,6 +46,27 @@ return {
       -- or run <leader>ch to see copilot mapping section
     end,
   },
+  -- mason
+  {
+    "williamboman/mason.nvim",
+    opts = {
+      ensure_installed = {
+        "lua-language-server",
+        "stylua",
+        "html-lsp",
+        "css-lsp",
+        "json-lsp",
+        "prettier",
+        "typescript-language-server",
+        "svelte-language-server",
+        "tailwindcss-language-server",
+        "rust-analyzer",
+        "dockerls",
+        "pyright",
+        "black",
+      },
+    },
+  },
 
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },

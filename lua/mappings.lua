@@ -1,5 +1,9 @@
 require "nvchad.mappings"
 
+-- disable some default mappings
+local nomap = vim.keymap.del
+-- nomap("n", "<leader>fm")
+
 -- add yours here
 
 local map = vim.keymap.set
@@ -11,6 +15,24 @@ map("i", "jk", "<ESC>")
 
 map("i", "<C-s>", "<ESC>:w<CR>", { desc = "Save in insert mode" })
 map("n", "<C-n>", ":Telescope git_files <CR>", { desc = "Telescope Files" })
+
+-- movement
+map("n", "<C-u>", "<C-u>zz", { desc = "move up" })
+map("n", "<C-d>", "<C-d>zz", { desc = "move down" })
+
+-- lsp stuff
+map("n", "<leader>ls", function()
+  vim.lsp.buf.signature_help()
+end, { desc = "LSP Signature Help" })
+
+map("n", "<leader>lf", function()
+  vim.diagnostic.open_float { border = "rounded" }
+end, { desc = "LSP Signature Help" })
+
+-- formatter
+map("n", "gf", function()
+  require("conform").format { lsp_fallback = true }
+end, { desc = "format files" })
 
 -- Copilot
 map("i", "<C-l>", function()
