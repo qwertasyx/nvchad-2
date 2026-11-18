@@ -2,6 +2,9 @@
 return {
   current_line_blame_opts = { delay = 300 },
 
+  -- floats for blame_line / preview_hunk
+  preview_config = { border = "rounded" },
+
   on_attach = function(bufnr)
     local gs = require "gitsigns"
 
