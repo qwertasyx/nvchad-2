@@ -29,6 +29,12 @@ map("n", "<leader>lf", function()
   vim.diagnostic.open_float { border = "rounded" }
 end, { desc = "LSP Signature Help" })
 
+-- git (per-buffer hunk mappings live in configs/gitsigns.lua)
+map("n", "<leader>gv", "<cmd>DiffviewOpen<CR>", { desc = "Git diff view (all changes)" })
+map("n", "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", { desc = "Git history of current file" })
+map("n", "<leader>gH", "<cmd>DiffviewFileHistory<CR>", { desc = "Git history of repo" })
+map("v", "<leader>gh", ":DiffviewFileHistory<CR>", { desc = "Git history of selection" })
+
 -- formatter
 map("n", "gf", function()
   require("conform").format { lsp_fallback = true }

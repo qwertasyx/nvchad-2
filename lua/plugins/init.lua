@@ -82,4 +82,24 @@ return {
   -- 	},
   -- },
   "b0o/schemastore.nvim",
+
+  -- git: hunk preview / blame / staging mappings on top of NvChad's gitsigns
+  {
+    "lewis6991/gitsigns.nvim",
+    opts = require "configs.gitsigns",
+  },
+
+  -- git: side-by-side diff of all changes, file history
+  {
+    "sindrets/diffview.nvim",
+    cmd = { "DiffviewOpen", "DiffviewFileHistory", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles" },
+    opts = {
+      enhanced_diff_hl = true,
+      keymaps = {
+        view = { { "n", "q", "<cmd>DiffviewClose<CR>", { desc = "Close diffview" } } },
+        file_panel = { { "n", "q", "<cmd>DiffviewClose<CR>", { desc = "Close diffview" } } },
+        file_history_panel = { { "n", "q", "<cmd>DiffviewClose<CR>", { desc = "Close diffview" } } },
+      },
+    },
+  },
 }
