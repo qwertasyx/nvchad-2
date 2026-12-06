@@ -8,10 +8,18 @@ local M = {}
 M.base46 = {
 	theme = "onedark",
 
+	hl_override = {
+		TelescopeSelection = { bg = "grey", fg = "white", bold = true },
+	},
+
 	-- hl_override = {
 	-- 	Comment = { italic = true },
 	-- 	["@comment"] = { italic = true },
 	-- },
+}
+
+M.ui = {
+	telescope = { style = "bordered" },
 }
 
 -- M.nvdash = { load_on_startup = true }

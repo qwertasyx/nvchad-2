@@ -21,8 +21,12 @@ map("n", "<C-u>", "<C-u>zz", { desc = "move up" })
 map("n", "<C-d>", "<C-d>zz", { desc = "move down" })
 
 -- lsp stuff
+map("n", "K", function()
+  vim.lsp.buf.hover { border = "rounded" }
+end, { desc = "LSP Hover" })
+
 map("n", "<leader>ls", function()
-  vim.lsp.buf.signature_help()
+  vim.lsp.buf.signature_help { border = "rounded" }
 end, { desc = "LSP Signature Help" })
 
 map("n", "<leader>lf", function()
